@@ -8,7 +8,7 @@ This small demo shows a UI scroll experiment that keeps a panel "sticky" on the 
 Below is a short screencast demonstrating the effect.
 
 <video controls width="400">
-  <source src="./Screencast.mp4" type="video/webm">
+  <source src="./Screencast.mp4" type="video/mp4">
   Your browser does not support the video tag. You can open `screencast.webm` directly from the project root.
 </video>
 

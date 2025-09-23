@@ -12,48 +12,22 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 300);
     }, 3000);
 
-    // Dynamic function to set initial classes
-    function setInitialClasses() {
-        const totalItems = rightItems.length;
-
-        rightItems.forEach((item, index) => {
-            // Remove all animation classes first
-            item.classList.remove('prev', 'active', 'next', 'far-prev', 'far-next');
-
-            // Calculate position (0-based index)
-            const position = index + 1; // Convert to 1-based to match data attributes
-
-            if (position === 1) {
-                item.classList.add('prev');
-            } else if (position === 2) {
-                item.classList.add('active');
-            } else if (position === 3) {
-                item.classList.add('next');
-            }
-            // Handle additional items for far positions if they exist
-            else if (position === 4) {
-                item.classList.add('far-next');
-            } else if (position === totalItems && totalItems > 3) {
-                item.classList.add('far-prev');
-            }
-            // All other items remain hidden by default
-        });
-    }
-
     // Function to update active item
     function updateActiveItem() {
-        const leftContainerRect = leftContainer.getBoundingClientRect();
-        const containerMiddle = leftContainerRect.top + (leftContainerRect.height / 2);
+        const containerRect = leftContainer.getBoundingClientRect();
+        const containerTop = containerRect.top;
+        const containerHeight = containerRect.height;
 
         let closestItem = null;
         let closestDistance = Infinity;
         let closestIndex = -1;
 
-        // Find which item is closest to the middle of the container
+        // Find which item is closest to the middle of the viewport
         leftItems.forEach((item, index) => {
             const itemRect = item.getBoundingClientRect();
             const itemMiddle = itemRect.top + (itemRect.height / 2);
-            const distance = Math.abs(containerMiddle - itemMiddle);
+            const viewportMiddle = window.innerHeight / 2;
+            const distance = Math.abs(viewportMiddle - itemMiddle);
 
             if (distance < closestDistance) {
                 closestDistance = distance;
@@ -81,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         rightItems.forEach(item => {
             const itemId = parseInt(item.getAttribute('data-rightitem'));
-            item.classList.remove('prev', 'active', 'next', 'far-prev', 'far-next');
+            item.classList.remove('prev', 'active', 'next');
 
             if (itemId === activeItemId) {
                 item.classList.add('active');
@@ -94,22 +68,14 @@ document.addEventListener('DOMContentLoaded', function () {
             else if (itemId === (activeItemId + 1 <= totalItems ? activeItemId + 1 : 1)) {
                 item.classList.add('next');
             }
-            // Handle items further away for more complex animations
-            else if (itemId === (activeItemId - 2 > 0 ? activeItemId - 2 : totalItems - (1 - activeItemId))) {
-                item.classList.add('far-prev');
-            }
-            else if (itemId === (activeItemId + 2 <= totalItems ? activeItemId + 2 : 1 + (activeItemId - totalItems))) {
-                item.classList.add('far-next');
-            }
         });
     }
 
     // Initial setup
-    setInitialClasses();
     updateActiveItem();
 
     // Update on scroll
-    leftContainer.addEventListener('scroll', updateActiveItem);
+    window.addEventListener('scroll', updateActiveItem);
 
     // Also update on window resize
     window.addEventListener('resize', updateActiveItem);
@@ -117,13 +83,13 @@ document.addEventListener('DOMContentLoaded', function () {
     // Add click functionality to items
     leftItems.forEach(item => {
         item.addEventListener('click', function () {
-            // Scroll to make this item centered
-            const containerHeight = leftContainer.clientHeight;
+            // Scroll to make this item centered in the viewport
             const itemTop = this.offsetTop;
             const itemHeight = this.clientHeight;
+            const containerTop = leftContainer.offsetTop;
 
-            leftContainer.scrollTo({
-                top: itemTop - (containerHeight / 2) + (itemHeight / 2),
+            window.scrollTo({
+                top: containerTop + itemTop - (window.innerHeight / 2) + (itemHeight / 2),
                 behavior: 'smooth'
             });
         });

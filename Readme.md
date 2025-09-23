@@ -12,7 +12,7 @@ Below is a short screencast demonstrating the effect.
   Your browser does not support the video tag. You can open `screencast.webm` directly from the project root.
 </video>
 
-If the video doesn't render in your environment, open the file directly: [screencast.webm](./screencast.webm)
+If the video doesn't render in your environment, open the file directly: [Screencast.mp4](./Screencast.mp4)
 
 ## Project files
 

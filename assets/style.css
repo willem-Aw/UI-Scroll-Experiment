@@ -15,6 +15,7 @@
     --medium: 500;
 
     --right-figure-height: 600px;
+    --right-top-sticky: 2rem;
 }
 
 * {
@@ -96,12 +97,13 @@ div[data-right] {
 div[data-right]>div {
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-areas: 
-    "prevItem"
-    "activeitem";
+    grid-template-areas:
+        "prevItem"
+        "activeitem";
     position: sticky;
-    top: 2rem;
+    top: var(--right-top-sticky);
     grid-template-rows: calc(var(--right-figure-height) / 7) 1fr;
+    z-index: 10;
 }
 
 div[data-right] [item] {
@@ -124,14 +126,14 @@ div[data-right] [item].active {
     opacity: 1;
     transform: translateY(0) scale(1);
     z-index: 2;
-    grid-area: activeitem; 
+    grid-area: activeitem;
 }
 
 div[data-right] [item].prev {
     opacity: 0.3;
     transform: translateY(-30px) scale(0.9);
     z-index: 1;
-    grid-area: prevItem; 
+    grid-area: prevItem;
 }
 
 div[data-right] [item].next {
@@ -229,7 +231,7 @@ p {
     text-align: center;
 }
 
-@media (max-width: 768px) {
+/* @media (max-width: 768px) {
     .wrapper {
         grid-template-columns: 1fr;
         gap: 20px;
@@ -245,5 +247,34 @@ p {
     .bg-title {
         font-size: 1.8rem;
         padding: 20px;
+    }
+} */
+
+@media (max-width: 1000px) {
+    :root {
+        --right-top-sticky: 1rem;
+        --right-figure-height: 250px;
+    }
+    
+    div[data-right], div[data-left] {
+        grid-column: 1/-1;
+    }
+
+    div[data-right]>div{
+        grid-template-rows: calc(var(--right-figure-height) / 10) 1fr;
+    }
+
+    div[data-left]::before{
+        content: "";
+        inset: 0 0 auto;
+        display: block;
+        width: 100%;
+        position: sticky;
+        /* top: ; */
+        background: white;
+        z-index: 5;
+        height: calc((var(--right-figure-height)) * 1.3);
+        border-radius: 0 0 var(--border-radius);
+        margin-block-end: 1rem;
     }
 }
